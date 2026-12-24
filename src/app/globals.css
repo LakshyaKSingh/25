@@ -1,0 +1,280 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-midnight: #070b14;
+  --bg-obsidian: #120e0b;
+  --accent-amber: #f4a261;
+  --accent-gold: #e9c46a;
+  --accent-holly: #9e2a2b;
+  --paper-cream: #faf3e0;
+}
+
+html {
+  background-color: var(--bg-midnight);
+  color: var(--paper-cream);
+  overflow-x: clip;
+  scroll-behavior: auto; /* Controlled smoothly by Lenis */
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  overflow-x: clip;
+  background: linear-gradient(
+    180deg,
+    #070b14 0%,
+    #090d16 24%,
+    #0c0d14 48%,
+    #100d0e 74%,
+    #120e0b 100%
+  );
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/* Custom subtle scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #070b14;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(233, 196, 106, 0.28);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(233, 196, 106, 0.5);
+}
+
+/* GPU-accelerated helper utilities */
+.will-animate {
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+/* Parchment handwritten textarea polish */
+.wish-textarea {
+  background: transparent;
+  border: none;
+  outline: none;
+  resize: none;
+  color: #3a2315;
+  caret-color: #9e2a2b;
+  line-height: 1.48;
+  scrollbar-width: none;
+}
+.wish-textarea::-webkit-scrollbar {
+  display: none;
+}
+.wish-textarea::placeholder {
+  color: rgba(88, 56, 36, 0.48);
+}
+
+/* Subtle warm gold hairline shimmer for buttons */
+.crimson-seal-btn {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(145deg, #b33233 0%, #9e2a2b 55%, #7c1f20 100%);
+  border: 1px solid rgba(233, 196, 106, 0.7);
+  box-shadow:
+    0 10px 28px rgba(0, 0, 0, 0.5),
+    0 0 22px rgba(244, 162, 97, 0.22),
+    inset 0 1px 0 rgba(250, 243, 224, 0.22);
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.crimson-seal-btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 20%,
+    rgba(250, 243, 224, 0.22) 50%,
+    transparent 80%
+  );
+  transform: translateX(-120%);
+  transition: transform 0.75s ease;
+  pointer-events: none;
+}
+
+.crimson-seal-btn:hover {
+  transform: translateY(-2px);
+  border-color: rgba(233, 196, 106, 0.95);
+  box-shadow:
+    0 14px 34px rgba(0, 0, 0, 0.58),
+    0 0 28px rgba(244, 162, 97, 0.36),
+    inset 0 1px 0 rgba(250, 243, 224, 0.3);
+}
+
+.crimson-seal-btn:hover::after {
+  transform: translateX(120%);
+}
+
+.crimson-seal-btn:active {
+  transform: translateY(0) scale(0.98);
+}
+
+/* Soft film vignette so midnight edges melt warmly */
+.storybook-vignette {
+  background: radial-gradient(
+    ellipse at 50% 42%,
+    transparent 36%,
+    rgba(7, 11, 20, 0.42) 74%,
+    rgba(4, 6, 12, 0.8) 100%
+  );
+}
+
+/* Subtle warm lamp glow halo */
+.lamp-halo {
+  background: radial-gradient(
+    circle,
+    rgba(244, 162, 97, 0.48) 0%,
+    rgba(233, 196, 106, 0.26) 28%,
+    rgba(244, 162, 97, 0.08) 54%,
+    transparent 74%
+  );
+}
+
+/* Delicate parchment drop shadow */
+.parchment-shadow {
+  box-shadow:
+    0 28px 64px -18px rgba(0, 0, 0, 0.78),
+    0 0 48px rgba(244, 162, 97, 0.16),
+    inset 0 0 0 1px rgba(233, 196, 106, 0.2);
+}
+
+/* Fairy light pulsing halo over postbox */
+@keyframes fairyPulse {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scale(0.97);
+  }
+  50% {
+    opacity: 0.82;
+    transform: scale(1.04);
+  }
+}
+
+.fairy-glow {
+  animation: fairyPulse 3.4s ease-in-out infinite;
+}
+
+/* Smooth sparkle pop animation for wax seal burst */
+@keyframes sparkleBurst {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) translate(0px, 0px) scale(0.2) rotate(0deg);
+  }
+  18% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%)
+      translate(var(--tx), var(--ty))
+      scale(var(--sc, 1))
+      rotate(var(--rot, 120deg));
+  }
+}
+
+.sparkle-particle {
+  animation: sparkleBurst var(--dur, 1.05s) cubic-bezier(0.16, 1, 0.3, 1)
+    forwards;
+}
+
+/* Confetti fall animation for Scene 5 */
+@keyframes confettiDrift {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) translate(0, 0) rotate(0deg) scale(0.5);
+  }
+  12% {
+    opacity: 1;
+  }
+  75% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%)
+      translate(var(--cx), var(--cy))
+      rotate(var(--crot))
+      scale(0.85);
+  }
+}
+
+.gold-confetti {
+  animation: confettiDrift var(--cdur, 3.2s) cubic-bezier(0.12, 0.72, 0.3, 1)
+    forwards;
+}
+
+/* Receipt card frosted warm obsidian */
+.receipt-card {
+  background: linear-gradient(
+    160deg,
+    rgba(24, 19, 16, 0.88) 0%,
+    rgba(13, 13, 19, 0.86) 100%
+  );
+  border: 1px solid rgba(233, 196, 106, 0.32);
+  box-shadow:
+    0 22px 48px -14px rgba(0, 0, 0, 0.72),
+    0 0 32px rgba(244, 162, 97, 0.08),
+    inset 0 1px 0 rgba(250, 243, 224, 0.08);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+/* Gentle toast slide */
+@keyframes toastIn {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 14px) scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1);
+  }
+}
+
+.toast-in {
+  animation: toastIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* 3D perspective stage for parchment unfold */
+.perspective-stage {
+  perspective: 1400px;
+  perspective-origin: 50% 45%;
+}
+
+/* Prevent horizontal jitter on mobile iOS when keyboard opens */
+@supports (height: 100svh) {
+  .min-h-screen-safe {
+    min-height: 100svh;
+  }
+}
+@supports not (height: 100svh) {
+  .min-h-screen-safe {
+    min-height: 100vh;
+  }
+}
+
+/* Respect reduced motion gracefully */
+@media (prefers-reduced-motion: reduce) {
+  .animate-breatheGlow,
+  .animate-gentleBounce,
+  .animate-twinkle,
+  .animate-steamRise,
+  .fairy-glow {
+    animation: none;
+  }
+}
